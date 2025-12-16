@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+    }
+    header, footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 10px;
+    }
+    main {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    form {
+        background: white;
+        padding: 20px;
+        width: 300px;
+        border: 1px solid #ccc;
+    }
+    input, select, button {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+    }
+    button {
+        background: #333;
+        color: white;
+        border: none;
+    }
+    a {
+        color: blue;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <h1>User Registration</h1>
+    </header>
+
+    <main>
+        <form>
+            <label>Full Name:</label><br>
+            <input type="text" name="fullname" required minlength="3"><br><br>
+
+            <label>Email Address:</label><br>
+            <input type="email" name="email" required><br><br>
+
+     
+            <label>Password:</label><br>
+            <input type="password" id="password" name="password" required minlength="8"
+                   pattern="^(?=.*[0-9])(?=.*[\W_]).{8,}$"><br><br>
+
+            <label>Confirm Password:</label><br>
+            <input type="password" id="confirmPassword" required><br><br>
+
+            <label>Gender:</label><br>
+            <input type="radio" name="gender" required> Male
+            <input type="radio" name="gender"> Female
+            <input type="radio" name="gender"> Other<br><br>
+
+            <label>Date of Birth:</label><br>
+            <input type="date" name="dob" required max="2007-12-16"><br><br>
+
+           
+            <label>Country:</label><br>
+            <select name="country" required>
+                <option value="">--Select Country--</option>
+                <option value="philippines">Philippines</option>
+                <option value="usa">USA</option>
+                <option value="japan">Japan</option>
+            </select><br><br>
+
+          
+            <input type="checkbox" required>
+            ✅ I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a><br><br>
+
+            <button type="submit">Register</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2025 Registration Page</p>
+    </footer>
+
+    <script>
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function (e) {
+            const pass = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            if (pass !== confirm) {
+                alert('Passwords do not match');
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
